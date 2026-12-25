@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-obsidian: #0b0a0f;
+  --color-velvet: #16131c;
+  --color-line: #3a3122;
+  --color-gold: #d4af37;
+  --color-ivory: #f3ead7;
+  --color-ash: #aba08c;
+  --color-rust: #f0a48c;
+  --font-sans: 'Mukta', system-ui, sans-serif;
+  --font-display: 'Rozha One', 'Noto Sans Devanagari', serif;
+  --font-urdu: 'Noto Nastaliq Urdu', serif;
+  --font-deva: 'Noto Sans Devanagari', sans-serif;
+}
+
+body {
+  @apply bg-obsidian font-sans text-ivory antialiased;
+}
+
+button {
+  @apply cursor-pointer disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* The stage sits under a jharokha arch, lit from above. */
+.stage {
+  background: radial-gradient(ellipse 70% 45% at 50% 0, #2a2113, transparent), var(--color-velvet);
+}
+
+@keyframes glow {
+  50% {
+    box-shadow: 0 0 0 14px #d4af3726;
+  }
+}
+
+.recording {
+  animation: glow 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recording {
+    animation: none;
+  }
+}
