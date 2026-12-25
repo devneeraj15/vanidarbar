@@ -4,18 +4,19 @@ from pathlib import Path
 from typing import Literal, Optional
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, File, Form, Request, UploadFile
+from fastapi import Depends, FastAPI, File, Form, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 import pipeline
+from limits import limit
 from personas import PERSONAS
 from pipeline import PipelineError
 
 load_dotenv(Path(__file__).parent / ".env")
 
-MAX_AUDIO_BYTES = 10 * 1024 * 1024
+MAX_AUDIO_BYTES = 4 * 1024 * 1024  # 29 seconds is well under this; Vercel accepts 4.5 MB
 Language = Literal["urdu", "hindi", "marathi"]
 Engine = Literal["edge", "sarvam"]
 
@@ -42,8 +43,8 @@ class TextRequest(BaseModel):
 
 class SpeakRequest(BaseModel):
     """Say an existing piece again, for the voice toggle and for history."""
-    native_script: str = Field(min_length=1)
-    urdu_devanagari_nuqta: Optional[str] = None
+    native_script: str = Field(min_length=1, max_length=2500)
+    urdu_devanagari_nuqta: Optional[str] = Field(None, max_length=2500)
     language: Language
     style: str
     urdu_engine: Engine = "edge"
@@ -80,7 +81,7 @@ async def health():
     return {"status": "ok", "sarvam_key_configured": bool(key) and key != "your_key_here"}
 
 
-@app.post("/api/transform-text")
+@app.post("/api/transform-text", dependencies=[Depends(limit)])
 async def transform_text(body: TextRequest):
     check_style(body.language, body.style)
     text = body.text.strip()
@@ -89,7 +90,7 @@ async def transform_text(body: TextRequest):
     return await perform(text, body.language, body.style, body.urdu_engine)
 
 
-@app.post("/api/transform-audio")
+@app.post("/api/transform-audio", dependencies=[Depends(limit)])
 async def transform_audio(file: UploadFile = File(), language: Language = Form(), style: str = Form(),
                           urdu_engine: Engine = Form("edge")):
     check_style(language, style)
@@ -104,7 +105,7 @@ async def transform_audio(file: UploadFile = File(), language: Language = Form()
     return await perform(transcript, language, style, urdu_engine)
 
 
-@app.post("/api/speak")
+@app.post("/api/speak", dependencies=[Depends(limit)])
 async def speak(body: SpeakRequest):
     check_style(body.language, body.style)
     return await voice(body.model_dump(), body.language, body.style, body.urdu_engine)

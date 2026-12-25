@@ -51,6 +51,15 @@ cd backend; .venv\Scripts\python -m pip install pytest; .venv\Scripts\python -m 
 cd frontend; npm run build
 ```
 
+## Deploy
+
+`vercel.json` runs the frontend and the backend as one Vercel project. Every push to `main` deploys.
+
+1. In Supabase, run `supabase/migrations/20261225000000_usage_limits.sql`. Then store the SHA-256 of your `LIMIT_SECRET`: `insert into private.limiter (secret_sha256) values ('...');`
+2. In Vercel, add `SARVAM_API_KEY`, `SUPABASE_URL`, `SUPABASE_KEY` and `LIMIT_SECRET` as environment variables. See `backend/.env.example`.
+
+Each visitor (by IP address, stored only as a hash) gets 20 requests per 10 minutes, and the whole site gets 500 a day. Change both in the `private.limiter` table. If Supabase is down, the backend counts in memory instead, which is looser. Someone with many IP addresses can still use up the daily 500.
+
 ## How it works
 
 | Step | Uses |
