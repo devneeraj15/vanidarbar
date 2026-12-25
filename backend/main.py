@@ -58,9 +58,9 @@ async def voice(piece, language, style, urdu_engine):
     engine = urdu_engine if language == "urdu" else "sarvam"
     devanagari = piece.get("urdu_devanagari_nuqta")
     script = devanagari if language == "urdu" and engine == "sarvam" else piece["native_script"]
-    if not script:
-        raise PipelineError("The Sarvam voice needs the Devanagari version of the Urdu.", 422)
     try:
+        if not script:
+            raise PipelineError("The Sarvam voice could not read this one. Switch to Edge, or transform it again.", 422)
         audio = await pipeline.speak(script, language, style, engine)
     except PipelineError as error:  # still show the writing when only the voice failed
         audio = {"audio_base64": None, "audio_mime": None, "tts_provider": None, "tts_voice": None,

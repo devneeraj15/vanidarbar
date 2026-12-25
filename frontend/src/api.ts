@@ -19,7 +19,7 @@ export interface Piece {
 }
 
 export interface Audio {
-  tts_script: string
+  tts_script: string | null
   audio_base64: string | null
   audio_mime: string | null
   tts_provider: string | null

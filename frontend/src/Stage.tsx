@@ -54,7 +54,7 @@ export function Stage({ show }: { show: Performance }) {
         </div>
       </dl>
 
-      <h3 className="mt-8 text-sm text-gold">Literary gems: tap one for its meaning</h3>
+      {show.literary_gems.length > 0 && <h3 className="mt-8 text-sm text-gold">Literary gems: tap one for its meaning</h3>}
       <div className="mt-2 flex flex-wrap gap-2">
         {show.literary_gems.map((item, index) => (
           <button
