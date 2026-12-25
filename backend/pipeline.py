@@ -15,7 +15,7 @@ from personas import LANGUAGES, PERSONAS
 
 STT_MODEL = "saaras:v4"
 DEFAULT_CHAT_MODEL = "sarvam-105b"  # override with SARVAM_CHAT_MODEL in .env
-TTS_MODEL = "bulbul:v3"
+TTS_MODEL = "bulbul:v4-flash"
 TTS_LIMIT = 2500  # characters per text-to-speech request
 ATTEMPTS = 3
 
@@ -359,6 +359,7 @@ async def speak(text, language, style, engine):
     persona = PERSONAS[language][style]
     response = await call_sarvam("text to speech", get_client().text_to_speech.convert(
         text=text, language_code=LANGUAGES[language]["tts_code"], model=TTS_MODEL,
-        speaker=persona.speaker, pace=persona.pace, output_audio_codec="mp3"))
+        speaker=persona.speaker,
+        temperature=0.7, speech_sample_rate=24000, output_audio_codec="mp3"))  # a little livelier than the 0.6 default
     return {"audio_base64": response.audios[0], "audio_mime": "audio/mpeg",
-            "tts_provider": "Sarvam Bulbul v3", "tts_voice": persona.speaker}
+            "tts_provider": "Sarvam Bulbul v4", "tts_voice": persona.speaker}

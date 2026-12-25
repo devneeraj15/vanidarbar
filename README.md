@@ -66,8 +66,8 @@ Each visitor (by IP address, stored only as a hash) gets 20 requests per 10 minu
 | --- | --- |
 | Speech to text | Sarvam `saaras:v4`, `en-IN` |
 | Writing | Sarvam `sarvam-105b` with a strict JSON schema. It writes several drafts, code checks rhyme, metre and script, and the best one is kept. |
-| Hindi and Marathi voices | Sarvam `bulbul:v3` |
-| Urdu voice | `edge-tts` by default. The toggle uses `bulbul:v3`, which has no Urdu, so a Hindi voice reads the Urdu from Devanagari. |
+| Hindi and Marathi voices | Sarvam `bulbul:v4-flash` |
+| Urdu voice | Sarvam `bulbul:v4-flash` by default. It has no Urdu, so a Hindi voice reads the Urdu from Devanagari. The toggle switches to `edge-tts`, a native Urdu voice that sounds flatter. |
 
 | Endpoint | Body |
 | --- | --- |
@@ -81,5 +81,5 @@ Styles: `urdu` has `nawab`, `ghalib`, `roast`; `hindi` has `doha`, `rajdarbar`; 
 ## Known limits
 
 - `sarvam-105b` writes prose styles well enough, but its verse (doha, sher, abhanga) often uses odd or invented words. Setting `SARVAM_CHAT_MODEL=deepseekv4.1-flash-1214` in `backend/.env` uses a DeepSeek model that Sarvam also hosts, on the same key. Its verse is clearer, and takes about 10 to 30 seconds.
-- `edge-tts` is an unofficial client for Microsoft's voices and can stop working without notice. Use the Sarvam toggle if it does.
+- `edge-tts` is an unofficial client for Microsoft's voices and can stop working without notice. The Sarvam voice does not depend on it.
 - Verse sends several requests at once, so many transforms in a minute can hit Sarvam's rate limit.
