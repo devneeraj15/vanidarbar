@@ -4,3 +4,4 @@ python-multipart
 python-dotenv
 sarvamai==0.1.52
 edge-tts
+httpx
