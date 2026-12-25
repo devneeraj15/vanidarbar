@@ -30,7 +30,7 @@ function pieceOf(show: Performance): Piece {
 export default function App() {
   const [language, setLanguage] = useState<Language>('urdu')
   const [styles, setStyles] = useState<Record<Language, string>>({ urdu: 'nawab', hindi: 'doha', marathi: 'puneri' })
-  const [engine, setEngine] = useState<UrduEngine>('edge')
+  const [engine, setEngine] = useState<UrduEngine>('sarvam')
   const [text, setText] = useState('')
   const [rant, setRant] = useState('') // the last transcript, for "Transform Same Rant"
   const [show, setShow] = useState<Performance | null>(null)
@@ -126,8 +126,8 @@ export default function App() {
               onChange={(event) => pickEngine(event.target.value as UrduEngine)}
               className="rounded-md border border-line bg-velvet px-2 py-1 text-ivory"
             >
+              <option value="sarvam">Sarvam Bulbul v4</option>
               <option value="edge">Edge Urdu TTS</option>
-              <option value="sarvam">Sarvam Bulbul v3</option>
             </select>
           </label>
         )}

@@ -10,8 +10,7 @@ class Persona:
     label: str
     brief: str
     examples: list  # (casual English, native script)
-    speaker: str  # Sarvam bulbul:v3 voice
-    pace: float = 1.0
+    speaker: str  # Sarvam bulbul:v4-flash voice
     drafts: int = 3  # written at once; the best one is kept
     form: str = "prose"  # prose, sher, doha or abhanga
     problem: Optional[Callable[[str], Optional[str]]] = None  # why a draft fails, or None
@@ -34,7 +33,7 @@ PERSONAS = {
             "Sincere and warm, never mocking.",
             [("bro I'm starving, let's just order food",
               "حضورِ والا، گستاخی معاف! شدتِ گرسنگی سے جان لبوں پر آ پہنچی ہے۔ اگر مزاجِ گرامی پر گراں نہ گزرے تو دسترخوان بچھانے کا حکم صادر فرمائیے۔")],
-            "ratan", 0.95),
+            "ratan_hi_latenight_warm"),
         "ghalib": Persona(
             "Ghalib's Sher",
             "A classical sher in the manner of Mirza Ghalib: exactly 2 lines of similar length and rhythm. Both "
@@ -45,7 +44,7 @@ PERSONAS = {
               "ہم نے مانا کہ ہے تاخیر مقدر اپنا\nپھر بھی تکتے ہیں سرِ شام و سحر در اپنا"),
              ("this meeting was so long my coffee went cold",
               "بزمِ بے فیض کا اے دوست اثر تو دیکھو\nسرد قہوہ ہوا، ٹھنڈا ہے جگر تو دیکھو")],
-            "kabir", 0.85, 5, "sher", verse.sher_problem, verse.sher_drift),
+            "ratan_hi_latenight", 5, "sher", verse.sher_problem, verse.sher_drift),
         "roast": Persona(
             "Sharafat ka Roast",
             "A devastating insult wearing the finest manners. Prose, 2 to 3 sentences. Shower the person who "
@@ -54,7 +53,7 @@ PERSONAS = {
             "culprit in the user's story, or at the user if there is none. Never crude, never openly angry.",
             [("my roommate never washes the dishes",
               "سبحان اللہ! جناب کی نفاستِ طبع کا کیا کہنا۔ برتنوں کو ہفتوں ہاتھ نہیں لگاتے کہ کہیں ان کی خلوت میں خلل نہ پڑ جائے۔ ہم تو اب باورچی خانے کو آثارِ قدیمہ میں شمار کرتے ہیں۔")],
-            "aditya"),
+            "shubh_hi_stories_dramatic"),
     },
     "hindi": {
         "doha": Persona(
@@ -70,7 +69,7 @@ PERSONAS = {
               "जब-जब जोड़ूँ बात मैं, तब-तब टूटे तार।\nवाई-फ़ाई यों छले, छोड़ बीच मझधार॥"),
              ("I ate the whole pizza, so much for my diet",
               "पूरा पिज़्ज़ा खा गया, भूला सब उपवास।\nजीभ जीत कर हँस पड़ी, संयम हुआ उदास॥")],
-            "kabir", 0.85, 5, "doha", verse.doha_problem, verse.doha_drift),
+            "nachiket_hi_devotional", 5, "doha", verse.doha_problem, verse.doha_drift),
         "rajdarbar": Persona(
             "Raj Darbar",
             "A royal herald's proclamation in grand, Sanskritised shuddh Hindi. Prose, 3 to 4 short sentences. "
@@ -80,7 +79,7 @@ PERSONAS = {
             "words. Coin mock-solemn Sanskrit compounds for modern things.",
             [("someone stole my lunch from the office fridge",
               "सावधान! समस्त सभासदों को विदित हो कि कार्यालय के शीत-कक्ष से हमारा मध्याह्न-भोजन अपहृत हुआ है। यह कृत्य सर्वथा अक्षम्य है। अपराधी सूर्यास्त से पूर्व उपस्थित होकर क्षमा-याचना करे, अन्यथा राजदंड का भागी होगा। इति राजाज्ञा!")],
-            "shubh", 0.95, problem=verse.hindi_problem),
+            "shubh_hi_stories_dramatic", problem=verse.hindi_problem),
     },
     "marathi": {
         "abhanga": Persona(
@@ -93,7 +92,7 @@ PERSONAS = {
               "दोन तास मी रस्त्यात । जीव अडे गोंधळात ॥\nम्हणे कोड्या धीर धरा । हाचि मार्ग असे खरा ॥"),
              ("my whole salary was gone in a week",
               "आला पगार हातात । गेला एका सप्ताहात ॥\nम्हणे कोड्या धन माया । क्षणामाजी जाय वाया ॥")],
-            "kabir", 0.85, 5, "abhanga", verse.abhanga_problem, verse.abhanga_drift),
+            "mukul_mr_stories", 5, "abhanga", verse.abhanga_problem, verse.abhanga_drift),
         "puneri": Persona(
             "Puneri Tomna",
             "A Puneri tomna from an elderly gentleman of Sadashiv Peth: 2 to 3 short, crisp sentences in modern "
@@ -104,7 +103,7 @@ PERSONAS = {
               "वा! आपल्या संगीतप्रेमाला तोड नाही. रोज रात्री संपूर्ण सोसायटीला फुकट मैफल देता. फक्त एक विनंती, आमचे कान आम्ही अजून दान केलेले नाहीत."),
              ("my friend is always late",
               "या, या, इतक्या लवकर आलात? आम्हाला वाटलं आज फक्त निघायचं ठरवलं असेल. घड्याळ घातलंय छान, चालू असतं तर अजून शोभलं असतं.")],
-            "shubh", 1.05),
+            "mukul_mr_stories"),
         "darbar_mr": Persona(
             "Peshwai Darbar",
             "A dispatch from the Peshwa's daftar in 18th-century courtly Marathi, 3 to 4 short sentences. Use the "
@@ -113,6 +112,6 @@ PERSONAS = {
             "करोन, सबब, सत्वर, हुजूर, मुलूख, फौज. Grave and martial, never sarcastic.",
             [("the wifi has been down since morning and I can't work",
               "श्रीमंत राजमान्य राजश्री सरकार स्वामींचे सेवेसी विज्ञापना ऐसीजे. वायफायरूपी दूत आज प्रातःकाळापासोन बेपत्ता जाहला आहे. सबब कचेरीचे सर्व कामकाज खोळंबले. तरी सत्वर बंदोबस्त करावा. जाणिजे. मर्यादेयं विराजते.")],
-            "aditya", 0.95),
+            "soham_mr_narration"),
     },
 }

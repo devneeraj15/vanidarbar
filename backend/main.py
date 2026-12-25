@@ -38,7 +38,7 @@ class TextRequest(BaseModel):
     text: str = Field(min_length=1, max_length=1000)
     language: Language
     style: str
-    urdu_engine: Engine = "edge"
+    urdu_engine: Engine = "sarvam"
 
 
 class SpeakRequest(BaseModel):
@@ -47,7 +47,7 @@ class SpeakRequest(BaseModel):
     urdu_devanagari_nuqta: Optional[str] = Field(None, max_length=2500)
     language: Language
     style: str
-    urdu_engine: Engine = "edge"
+    urdu_engine: Engine = "sarvam"
 
 
 def check_style(language, style):
@@ -92,7 +92,7 @@ async def transform_text(body: TextRequest):
 
 @app.post("/api/transform-audio", dependencies=[Depends(limit)])
 async def transform_audio(file: UploadFile = File(), language: Language = Form(), style: str = Form(),
-                          urdu_engine: Engine = Form("edge")):
+                          urdu_engine: Engine = Form("sarvam")):
     check_style(language, style)
     audio = await file.read(MAX_AUDIO_BYTES + 1)
     if not audio:
